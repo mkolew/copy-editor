@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" alt="copy-editor" width="120">
+</p>
+
 <h1 align="center">copy-editor</h1>
 
 <p align="center">
