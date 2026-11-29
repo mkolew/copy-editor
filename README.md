@@ -8,11 +8,10 @@
 ## Install
 
 ```bash
-/plugin marketplace add mkolew/copy-editor
-/plugin install copy-editor
+/plugin install copy-editor --marketplace mkolew/copy-editor
 ```
 
-Or from the [mkolew marketplace](https://github.com/mkolew/ai): `/plugin marketplace add mkolew/ai`.
+Or from the [mkolew marketplace](https://github.com/mkolew/ai): `/plugin install copy-editor --marketplace mkolew/ai`.
 
 Then `/copy-editor`, or just ask it to check a text.
 
