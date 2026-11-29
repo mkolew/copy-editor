@@ -4,8 +4,21 @@
   "private": true,
   "description": "Claude Code plugin: a copy editor and language editor, one checklist skill per language",
   "type": "module",
-  "scripts": {
-    "verify": "node scripts/verify-skill.mjs"
+  "packageManager": "pnpm@12.8.1",
+  "engines": {
+    "node": "^24"
   },
-  "license": "MIT"
+  "scripts": {
+    "verify": "node scripts/verify-skill.mjs",
+    "format": "prettier . --check",
+    "format:fix": "prettier . --write",
+    "validate": "pnpm format && pnpm verify",
+    "prepare": "husky"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "husky": "9.1.7",
+    "lint-staged": "17.6.0",
+    "prettier": "3.9.9"
+  }
 }

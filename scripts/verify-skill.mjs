@@ -69,7 +69,9 @@ for (const skill of skills) {
   if (match[2].trim().length < 100) problems.push(`${where}: body looks empty`);
 
   // Files a skill sends the agent to: a moved file stays invisible until a run follows the link.
-  for (const [, path] of match[2].matchAll(/`((?:\.\.\/[\w-]+\/SKILL\.md)|(?:references\/[\w.-]+\.md))`/g)) {
+  for (const [, path] of match[2].matchAll(
+    /`((?:\.\.\/[\w-]+\/SKILL\.md)|(?:references\/[\w.-]+\.md))`/g
+  )) {
     if (!existsSync(join(dirname(file), path)))
       problems.push(`${where}: points at "${path}", which does not exist`);
   }
@@ -77,12 +79,15 @@ for (const skill of skills) {
 
 // The router loads every language through one pattern; without it no language is reachable.
 if (bodies[PLUGIN] !== undefined && !bodies[PLUGIN].includes(`${PLUGIN}:<language>`))
-  problems.push(`skills/${PLUGIN}/SKILL.md: never loads a language skill as "${PLUGIN}:<language>"`);
+  problems.push(
+    `skills/${PLUGIN}/SKILL.md: never loads a language skill as "${PLUGIN}:<language>"`
+  );
 
 // The manifests: one malformed field breaks every install, and breaks it silently.
 const plugin = readJson('.claude-plugin/plugin.json');
 if (plugin) {
-  if (plugin.name !== PLUGIN) problems.push(`.claude-plugin/plugin.json: "name" must be "${PLUGIN}"`);
+  if (plugin.name !== PLUGIN)
+    problems.push(`.claude-plugin/plugin.json: "name" must be "${PLUGIN}"`);
   for (const field of ['description', 'version'])
     if (!plugin[field]) problems.push(`.claude-plugin/plugin.json: missing "${field}"`);
   if (!plugin.author?.name) problems.push('.claude-plugin/plugin.json: missing "author.name"');
@@ -90,11 +95,14 @@ if (plugin) {
 
 const marketplace = readJson('.claude-plugin/marketplace.json');
 if (marketplace) {
-  if (!marketplace.owner?.name) problems.push('.claude-plugin/marketplace.json: missing "owner.name"');
+  if (!marketplace.owner?.name)
+    problems.push('.claude-plugin/marketplace.json: missing "owner.name"');
   const entry = (marketplace.plugins ?? []).find((candidate) => candidate.name === PLUGIN);
   if (!entry) problems.push(`.claude-plugin/marketplace.json: no plugin entry named "${PLUGIN}"`);
   else if (entry.source !== './')
-    problems.push(`.claude-plugin/marketplace.json: plugin "${PLUGIN}" source must be "./" (this repo is the plugin)`);
+    problems.push(
+      `.claude-plugin/marketplace.json: plugin "${PLUGIN}" source must be "./" (this repo is the plugin)`
+    );
 }
 
 if (existsSync(join(ROOT, 'README.md'))) {
@@ -111,4 +119,6 @@ if (problems.length > 0) {
   for (const problem of problems) console.error(`  - ${problem}`);
   process.exit(1);
 }
-console.log(`Plugin "${PLUGIN}" valid: ${skills.length} skills (${skills.join(', ')}), manifests, README links.`);
+console.log(
+  `Plugin "${PLUGIN}" valid: ${skills.length} skills (${skills.join(', ')}), manifests, README links.`
+);

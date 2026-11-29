@@ -27,7 +27,7 @@ For any other language, say that it has no checklist here, and work from general
 
 1. **Copy edit a text.** Check grammar, spelling, punctuation, word choice, clarity and consistency. Keep the author's voice: change what is wrong or unclear, never what is merely different from how you would say it.
 2. **Translation review** (source and target). Meaning comes first: does the target say what the source says, no more and no less? Then check false friends, nuance and register.
-   - Nuance example: Dutch *vocht* is both "moisture" and "damp". A dictionary gives "moisture", but a damp wall is *vocht in de muur*. Prefer the sense that native speakers reach for first.
+   - Nuance example: Dutch _vocht_ is both "moisture" and "damp". A dictionary gives "moisture", but a damp wall is _vocht in de muur_. Prefer the sense that native speakers reach for first.
    - The register must match: a casual source keeps a casual target.
 3. **Word lists and app strings** (CSV, JSON, .po, .strings, i18n files).
    - Check every translation as in mode 2.
@@ -36,7 +36,7 @@ For any other language, say that it has no checklist here, and work from general
    - Flag strings likely too long for their UI slot.
 4. **Books and long texts.** Work chapter by chapter, and keep a **style sheet** as you go:
    - names and their spelling
-   - spelling choices (*e-mail* or *email*, *-ize* or *-ise*)
+   - spelling choices (_e-mail_ or _email_, _-ize_ or _-ise_)
    - hyphenation and capitals
    - numbers (words or digits), dates and units
    - recurring terms and their translations
@@ -47,8 +47,8 @@ For any other language, say that it has no checklist here, and work from general
 
 - **Correct** means a native speaker would say or write it this way, in this kind of text. Slang, contractions and informal grammar that people really use are correct in informal text. Don't "fix" them into formal language.
 - **Flag, with the reason:**
-  - archaic or dated words (*gegroet*, *heden*)
-  - regional words outside the target variant (Flemish in a Netherlands text, UK words in a US text)
+  - archaic or dated words (_gegroet_, _heden_)
+  - regional words outside the target variant (regional words in a standard text, UK words in a US text)
   - calques and false friends
   - words used in a sense they don't have
   - a register that clashes with the rest of the text
@@ -58,13 +58,13 @@ For any other language, say that it has no checklist here, and work from general
 
 Flag every word or phrase that is offensive or inappropriate for the audience. That includes words that are harmless in one sense but read badly in another.
 
-| Category | Examples of what to catch |
-|---|---|
-| Slur | ethnic, racial, religious, sexuality, disability slurs; outdated group labels (Dutch *indiaan*, *blank* for skin) |
-| Insult | words used to demean (*tuig*, *idioot*), even when mild |
-| Violent | attacks, killing, weapons, when the text doesn't need them (*aanslag*) |
-| Sexual | explicit or suggestive words, double meanings |
-| Sensitive | drugs, crime, self-harm, words that could hurt (*dwerg* for a real person) |
+| Category  | Examples of what to catch                                                                                         |
+| --------- | ----------------------------------------------------------------------------------------------------------------- |
+| Slur      | ethnic, racial, religious, sexuality, disability slurs; outdated group labels (Dutch _indiaan_, _blank_ for skin) |
+| Insult    | words used to demean (_tuig_, _idioot_), even when mild                                                           |
+| Violent   | attacks, killing, weapons, when the text doesn't need them (_aanslag_)                                            |
+| Sexual    | explicit or suggestive words, double meanings                                                                     |
+| Sensitive | drugs, crime, self-harm, words that could hurt (_dwerg_ for a real person)                                        |
 
 - **Never change or remove one silently.** Collect them, then ask with AskUserQuestion, at most four per call. For each word, give:
   - the word, where it appears, and the category
@@ -87,9 +87,9 @@ Drop findings you can't stand behind. Five real findings beat twenty doubtful on
 
 Report first, ranked by severity: **error** (wrong), **unclear**, **unnatural**, **consistency**, **style**.
 
-| # | Where | Now | Suggest | Why | Severity | Confidence |
-|---|---|---|---|---|---|---|
-| 1 | ch. 2, line 14 | *Hij word* | *Hij wordt* | third person adds -t | error | high |
+| #   | Where          | Now        | Suggest     | Why                  | Severity | Confidence |
+| --- | -------------- | ---------- | ----------- | -------------------- | -------- | ---------- |
+| 1   | ch. 2, line 14 | _Hij word_ | _Hij wordt_ | third person adds -t | error    | high       |
 
 - **Where** is a file:line, a chapter and paragraph, or a key or row for data files.
 - Group repeats: one row for a mistake that occurs twelve times, with the count.

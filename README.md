@@ -19,7 +19,7 @@ Then `/copy-editor`, or just ask it to check a text.
 
 - **Copy edits** grammar, spelling, punctuation, word choice and consistency, keeping your voice.
   "Just proofread" switches to typos and punctuation only.
-- **Reviews translations** for meaning, nuance, register and false friends. Dutch *vocht* is
+- **Reviews translations** for meaning, nuance, register and false friends. Dutch _vocht_ is
   "damp" on a wall, not just the dictionary's "moisture".
 - **Checks word lists and app strings** (CSV, JSON, .po): wrong translations, words nobody uses,
   duplicate prompts, and placeholders like `{name}` that must survive untouched.
@@ -34,11 +34,11 @@ Then `/copy-editor`, or just ask it to check a text.
 
 ## Languages included so far
 
-| Skill | Covers |
-|---|---|
-| `/copy-editor:english` | American and British English in one skill; detects which and never mixes them |
-| `/copy-editor:dutch` | Standard Netherlands Dutch; flags Flemish-only words as Belgian |
-| `/copy-editor:macedonian` | Standard Macedonian in Cyrillic, per the official spelling rules (Правопис) |
+| Skill                     | Covers                                                                        |
+| ------------------------- | ----------------------------------------------------------------------------- |
+| `/copy-editor:english`    | American and British English in one skill; detects which and never mixes them |
+| `/copy-editor:dutch`      | Standard Dutch; flags regional words                                          |
+| `/copy-editor:macedonian` | Standard Macedonian in Cyrillic, per the official spelling rules (Правопис)   |
 
 `/copy-editor` detects the language and loads its checklist as `copy-editor:<language>`. Prompts to copy are in
 [examples/prompts.md](examples/prompts.md).
@@ -46,7 +46,7 @@ Then `/copy-editor`, or just ask it to check a text.
 ## Development
 
 ```bash
-npm run verify   # manifests, every SKILL.md, links between them, README links
+pnpm verify   # manifests, every SKILL.md, links between them, README links
 ```
 
 A new language is one folder, `skills/<language>/SKILL.md`, plus a line in the router that loads
