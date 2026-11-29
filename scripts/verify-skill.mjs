@@ -4,7 +4,7 @@
  *  - every skills/<name>/SKILL.md has frontmatter whose `name` matches its directory,
  *    a description within the 1024-char limit installers enforce, and a real body
  *  - every relative file a SKILL.md points at (../<skill>/SKILL.md, references/...) exists
- *  - the copy-editor router names a Skill-tool target for every language skill
+ *  - the copy-editor router loads language skills as copy-editor:<language>
  *  - .claude-plugin/plugin.json and marketplace.json parse, and agree on the name
  *  - every relative link in README.md resolves
  * Exit code 1 on any failure (CI-friendly).
@@ -75,11 +75,9 @@ for (const skill of skills) {
   }
 }
 
-// The router loads each language through the Skill tool; a language it never names is unreachable.
-for (const skill of skills.filter((s) => s !== PLUGIN)) {
-  if (bodies[PLUGIN] !== undefined && !bodies[PLUGIN].includes(`${PLUGIN}:${skill}`))
-    problems.push(`skills/${PLUGIN}/SKILL.md: never loads "${PLUGIN}:${skill}"`);
-}
+// The router loads every language through one pattern; without it no language is reachable.
+if (bodies[PLUGIN] !== undefined && !bodies[PLUGIN].includes(`${PLUGIN}:<language>`))
+  problems.push(`skills/${PLUGIN}/SKILL.md: never loads a language skill as "${PLUGIN}:<language>"`);
 
 // The manifests: one malformed field breaks every install, and breaks it silently.
 const plugin = readJson('.claude-plugin/plugin.json');

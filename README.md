@@ -1,8 +1,8 @@
 <h1 align="center">copy-editor</h1>
 
 <p align="center">
-  A Claude Code plugin that works as a copy editor, also called a language editor
-  (Macedonian <b>лектор</b>, Dutch <b>eindredacteur</b>), for English, Dutch and Macedonian.
+  A Claude Code plugin that works as a copy editor, also called a language editor,
+  with one checklist skill per language.
 </p>
 
 ## Install
@@ -32,7 +32,7 @@ Then `/copy-editor`, or just ask it to check a text.
 - **Reports before editing**, with location, before and after, reason, severity and confidence,
   and touches files only after you approve.
 
-## Languages
+## Languages included so far
 
 | Skill | Covers |
 |---|---|
@@ -40,7 +40,7 @@ Then `/copy-editor`, or just ask it to check a text.
 | `/copy-editor:dutch` | Standard Netherlands Dutch; flags Flemish-only words as Belgian |
 | `/copy-editor:macedonian` | Standard Macedonian in Cyrillic, per the official spelling rules (Правопис) |
 
-`/copy-editor` detects the language and loads the right one. Prompts to copy are in
+`/copy-editor` detects the language and loads its checklist as `copy-editor:<language>`. Prompts to copy are in
 [examples/prompts.md](examples/prompts.md).
 
 ## Development

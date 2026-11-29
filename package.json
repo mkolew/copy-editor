@@ -1,8 +1,8 @@
 {
   "name": "copy-editor",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Claude Code plugin: a copy editor and language editor for English, Dutch and Macedonian",
+  "description": "Claude Code plugin: a copy editor and language editor, one checklist skill per language",
   "type": "module",
   "scripts": {
     "verify": "node scripts/verify-skill.mjs"
