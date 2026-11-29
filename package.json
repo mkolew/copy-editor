@@ -1,0 +1,11 @@
+{
+  "name": "copy-editor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Claude Code plugin: a copy editor and language editor for English, Dutch and Macedonian",
+  "type": "module",
+  "scripts": {
+    "verify": "node scripts/verify-skill.mjs"
+  },
+  "license": "MIT"
+}

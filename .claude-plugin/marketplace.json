@@ -1,0 +1,16 @@
+{
+  "name": "copy-editor",
+  "description": "A copy editor and language editor for English, Dutch and Macedonian.",
+  "owner": {
+    "name": "Marjan Kolev",
+    "url": "https://github.com/mkolew"
+  },
+  "plugins": [
+    {
+      "name": "copy-editor",
+      "source": "./",
+      "description": "A copy editor and language editor (Macedonian лектор, Dutch eindredacteur) for English (US and UK), Dutch and Macedonian. Checks grammar, spelling, punctuation and style, reviews translations and word lists for meaning, nuance and false friends, keeps books consistent with a style sheet, accepts everyday speech and slang that people really use, and always flags offensive words for you to keep, remove or replace.",
+      "category": "writing"
+    }
+  ]
+}
