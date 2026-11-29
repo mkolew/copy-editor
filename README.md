@@ -1,8 +1,10 @@
 <p align="center">
-  <img src="assets/logo.svg" alt="copy-editor" width="120">
+  <img src="assets/hero.svg" alt="A handwritten page corrected in red: a word struck, a word inserted, a tick in the margin" width="400">
 </p>
 
 <h1 align="center">copy-editor</h1>
+
+<p align="center"><i>Every word checked. Your voice kept.</i></p>
 
 <p align="center">
   A Claude Code plugin that works as a copy editor, also called a language editor,

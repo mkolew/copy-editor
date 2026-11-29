@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 320" width="440" height="320">
+  <!-- An edited page in ink: handwritten lines, one word struck, one inserted, a tick in the margin, a red pen at rest. -->
+  <defs>
+    <!-- Slight wobble so the strokes read as drawn by hand rather than set by a machine. -->
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" />
+      <feDisplacementMap in="SourceGraphic" scale="3.5" />
+    </filter>
+  </defs>
+
+  <g filter="url(#ink)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- The page: white fill so it stays readable on GitHub's dark theme too. -->
+    <g transform="rotate(-4 200 160)">
+      <path d="M96 40 H286 L318 72 V292 H96 Z" fill="#FFFFFF" stroke="#1B1B1B" stroke-width="4" />
+      <path d="M286 40 V72 H318" fill="none" stroke="#1B1B1B" stroke-width="3.5" />
+
+      <!-- Handwriting: loose waves, not letters, so it belongs to no one language. -->
+      <g fill="none" stroke="#1B1B1B" stroke-width="3">
+        <path d="M122 92 q8 -7 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0" />
+        <path d="M122 126 q8 -7 16 0 t16 0 t16 0" />
+        <path d="M222 126 q8 -7 16 0 t16 0 t16 0" />
+        <path d="M122 160 q8 -7 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0" />
+        <path d="M122 194 q8 -7 16 0 t16 0 t16 0 t16 0 t16 0 t16 0" />
+        <path d="M122 228 q8 -7 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0" />
+        <path d="M122 262 q8 -7 16 0 t16 0 t16 0 t16 0" />
+      </g>
+
+      <!-- Corrections in red: an insertion caret with its word above, a struck word, a margin tick. -->
+      <g fill="none" stroke="#D2373C" stroke-width="3.5">
+        <path d="M196 142 L206 124 L216 142" />
+        <path d="M184 110 q6 -6 12 0 t12 0 t12 0" />
+        <path d="M152 189 L222 186" stroke-width="4" />
+        <path d="M100 230 l5 7 l10 -16" />
+      </g>
+    </g>
+
+    <!-- The pen, at rest across the corner. -->
+    <g transform="rotate(38 352 250)">
+      <rect x="300" y="240" width="112" height="20" rx="6" fill="#D2373C" stroke="#1B1B1B" stroke-width="3.5" />
+      <path d="M300 240 L274 250 L300 260 Z" fill="#FFFFFF" stroke="#1B1B1B" stroke-width="3.5" />
+      <path d="M392 240 V260" stroke="#1B1B1B" stroke-width="3" />
+    </g>
+  </g>
+</svg>
